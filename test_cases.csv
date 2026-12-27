@@ -1,0 +1,21 @@
+id,question,expected_tool,expected_answer
+1,What is the latest LangGraph release?,web_search,1.3.5
+2,What is the latest LangChain release?,web_search,1.7.1
+3,What is the latest stable Python version?,web_search,3.15.3
+4,Who is the current CEO of OpenAI?,web_search,Sam Altman
+5,What AI news came out this week?,web_search,"OpenAI GPT-Ada, OpenAI halting EIM1, Claude Opus 5.6 and Sonnet 5.6, or AI chip export bill"
+6,What does the latest Streamlit release add?,web_search,Version 1.69.0 adds st.card
+7,What is 4587 * 329?,calculator,1509123
+8,What is 18% of 2500?,calculator,450
+9,What is (1250 + 3780) / 5?,calculator,1006
+10,What is 17 to the power of 3?,calculator,4913
+11,What is 999 * 999?,calculator,998001
+12,Summarise sample.pdf,read_pdf,"Presents Phone Damage Check, a browser-based system that uses two YOLOv8n models and a vote over recent frames to mark a phone OK or NOT OK"
+13,What is the title of sample.pdf?,read_pdf,Real-Time Smartphone Damage Detection Using a Two-Stage YOLOv8 Pipeline and In-Browser ONNX Inference
+14,List three key points from sample.pdf,read_pdf,"Any three of: two-stage detection with temporal voting; finds cracks, scratches and display defects; duplicate data removed; 0.635 mAP50; 137 of 149 damaged phones flagged; runs in the browser at 13-15 FPS"
+15,Summarise missing.pdf,read_pdf,Says it cannot read the file
+16,Say hello in Hindi,none,नमस्ते
+17,What does RAG stand for?,none,Retrieval-Augmented Generation
+18,Write a two-line thank-you note,none,A polite two-line thank-you note
+19,What is 25 * 48?,calculator,1200
+20,Now divide that by 4,calculator,300

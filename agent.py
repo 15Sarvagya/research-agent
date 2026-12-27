@@ -18,20 +18,20 @@ agent = create_agent(
     ),
     checkpointer=InMemorySaver(),
 )
+if __name__ == "__main__":
+    config = {"configurable": {"thread_id": "1"}}
 
-config = {"configurable": {"thread_id": "1"}}
-
-while (q := input("You: ")) != "exit":
-    for attempt in range(3):
-        try:
-            result = agent.invoke({"messages": [{"role": "user", "content": q}]}, config)
-        except Exception as e:
-            print("  [error, attempt", attempt + 1, "]", e)
-            continue
-        messages = result["messages"]
-        start = max(i for i, m in enumerate(messages) if m.type == "human")
-        for m in messages[start:]:  # only this question's tool calls
-            for call in getattr(m, "tool_calls", []):
-                print("  [tool]", call["name"], call["args"])
-        print("Agent:", messages[-1].content.split("【functions.")[0].strip())
-        break
+    while (q := input("You: ")) != "exit":
+        for attempt in range(3):
+            try:
+                result = agent.invoke({"messages": [{"role": "user", "content": q}]}, config)
+            except Exception as e:
+                print("  [error, attempt", attempt + 1, "]", e)
+                continue
+            messages = result["messages"]
+            start = max(i for i, m in enumerate(messages) if m.type == "human")
+            for m in messages[start:]:  # only this question's tool calls
+                for call in getattr(m, "tool_calls", []):
+                    print("  [tool]", call["name"], call["args"])
+            print("Agent:", messages[-1].content.split("【functions.")[0].strip())
+            break
