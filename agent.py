@@ -4,6 +4,7 @@ from langchain.agents import create_agent
 from langchain_groq import ChatGroq
 from tools import web_search, calculator, read_pdf
 from langgraph.checkpoint.memory import InMemorySaver
+from datetime import date
 load_dotenv()
 
 agent = create_agent(
@@ -15,6 +16,8 @@ agent = create_agent(
         "Never write tool calls in your answer. "
         "If you searched, end with the source URL in plain text."
         "Use read_pdf when the user mentions a PDF file. "
+        f" Today is {date.today()}. For versions, prefer pypi.org or python.org. "
+        "For news, include the current month and year in the search."
     ),
     checkpointer=InMemorySaver(),
 )

@@ -23,7 +23,8 @@ from simpleeval import simple_eval
 
 @tool
 def calculator(expression: str) -> str:
-    """Evaluate a maths expression, for example '23 * 7' or '18 / 100 * 2500'."""
+    """Use this for ALL arithmetic, including simple sums. Never calculate yourself.
+        Pass the whole expression, for example '(1250 + 3780) / 5'."""
     try:
         return str(simple_eval(expression))
     except Exception as e:
