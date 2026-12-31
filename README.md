@@ -48,7 +48,7 @@ The model reads your question, decides whether it needs a tool, uses the result 
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/15Sarvagya/research-agent
+   git clone https://github.com/15Sarvagya/research-agent.git
    cd research-agent
    ```
 2. Create and activate a virtual environment
