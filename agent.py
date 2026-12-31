@@ -18,6 +18,8 @@ agent = create_agent(
         "Use read_pdf when the user mentions a PDF file. "
         f" Today is {date.today()}. For versions, prefer pypi.org or python.org. "
         "For news, include the current month and year in the search."
+        " If a PDF path is given, call read_pdf before answering about it. "
+        "Never say a file is scanned unless read_pdf says so."
     ),
     checkpointer=InMemorySaver(),
 )

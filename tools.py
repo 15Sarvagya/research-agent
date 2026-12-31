@@ -38,6 +38,7 @@ def read_pdf(path: str) -> str:
         text = "\n".join(p.extract_text() or "" for p in PdfReader(path).pages)
     except Exception as e:
         return f"Could not read PDF: {e}"
+        print(f"  [read_pdf] {path}: {len(text)} characters")
     if not text.strip():
         return "No text found. The PDF may be a scanned image."
     return text[:8000]
