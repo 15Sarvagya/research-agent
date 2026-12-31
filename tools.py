@@ -34,11 +34,13 @@ from pypdf import PdfReader
 @tool
 def read_pdf(path: str) -> str:
     """Read text from a local PDF file, for example 'sample.pdf'."""
+    if "/" in path or "\\" in path:
+        return "Could not read PDF: only files in the app folder are allowed."
     try:
         text = "\n".join(p.extract_text() or "" for p in PdfReader(path).pages)
     except Exception as e:
         return f"Could not read PDF: {e}"
-        print(f"  [read_pdf] {path}: {len(text)} characters")
+    print(f"  [read_pdf] {path}: {len(text)} characters")
     if not text.strip():
         return "No text found. The PDF may be a scanned image."
     return text[:8000]

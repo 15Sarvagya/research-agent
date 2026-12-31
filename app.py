@@ -1,7 +1,12 @@
 import time, uuid
 import streamlit as st
+import os
+try:
+    for key, value in st.secrets.items():
+        os.environ[key] = str(value)
+except FileNotFoundError:
+    pass  # local run: .env is used
 from agent import agent
-
 st.set_page_config(page_title="Research Assistant", page_icon="🔎")
 
 def new_chat():
